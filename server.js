@@ -1,3 +1,6 @@
+import dotenv from 'dotenv';
+dotenv.config();
+
 import express from 'express';
 import fetch from 'node-fetch';
 import * as cheerio from 'cheerio';
@@ -12,7 +15,8 @@ app.use(cors());
 app.use(emailApi);
 
 // --- AI Summarization Helper ---
-const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || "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"; // Set your key in env
+
+const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY ;
 const OPENROUTER_API_URL = "https://api.groq.com/openai/v1/chat/completions";
 async function aiSummarize(text) {
   try {
