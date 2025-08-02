@@ -40,7 +40,7 @@ const ThreatFeed = () => {
       setIsLoading(true);
       setError(null);
       try {
-        const response = await fetch("http://localhost:5000/api/threats");
+        const response = await fetch("https://dks3qh7t-5000.inc1.devtunnels.ms/");
         if (!response.ok) throw new Error("Failed to fetch threats");
         const data = await response.json();
         setThreats(data);
